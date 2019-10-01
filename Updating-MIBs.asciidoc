@@ -177,6 +177,8 @@ git diff EXTRAS/reports/all ①
 
 CAUTION: Sanity check that new entries are what you were expecting.
 
+TIP: If `EXTRAS/reports/all` does not look correct, check your system and user `snmp.conf` files for interfering `+mibdir` entries.
+
 == Add new vendor to template `snmp.conf`
 
 Only if necessary, edit `EXTRAS/contrib/snmp.conf` to add the new vendor.
