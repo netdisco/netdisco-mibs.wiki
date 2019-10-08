@@ -153,7 +153,7 @@ EXTRAS/scripts/testload vendorname
 
 CAUTION: Re-run until there are no errors reported in the output.
 
-TIP: Use `compare <mibfile>` to diff a MIB file against the netdisco-mibs version.
+TIP: Use `EXTRAS/scripts/compare <mibfile>` to diff a MIB file against the netdisco-mibs version.
 
 IMPORTANT: Also run this for each "other" vendor that you also imported.
 
@@ -178,7 +178,7 @@ git diff EXTRAS/reports/all ①
 
 CAUTION: Sanity check that new entries are what you were expecting.
 
-TIP: If `EXTRAS/reports/all` does not look correct, check your system and user `snmp.conf` files for interfering `+mibdir` entries.
+TIP: If `EXTRAS/reports/all` does not look correct, check your system and user `snmp.conf` files for interfering `+mibdirs` entries.
 
 == Add new vendor to template `snmp.conf`
 
