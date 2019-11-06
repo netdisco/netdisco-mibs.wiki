@@ -26,7 +26,7 @@
 * _Changes files in the git repo_
 
 ## setmaxtc
-* Builds the net-snmp applications with an amended `MAXTC` so that all MIBs can be loaded at once
+* Builds the net-snmp applications with an amended `MAXTC` so that all MIBs can be loaded at once, needed for versions older as net-snmp 5.8 (in 5.8 the maxtc setting changed to 16k, just like Alien::SNMP does).
 * Spawns your shell with `PATH` adjusted to use these applications (`exit` to quit the shell)
 
 ## testload
