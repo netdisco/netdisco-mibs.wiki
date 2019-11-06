@@ -1,6 +1,6 @@
 Welcome to the netdisco-mibs wiki!
 
-We have a page on [updating MIBs](Updating-MIBs).
+If you wish to help out keeping our mib collection up to date we have a step by step guide to assist: [adding and updating MIBs](Updating-MIBs).
 
 Also for devs, the [merging pull requests](Merging-Pull-Requests) and [publishing a new release](Releasing-MIBs) pages.
 
