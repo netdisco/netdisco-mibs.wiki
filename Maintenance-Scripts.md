@@ -13,7 +13,7 @@
 * Organises files in new_mibs_dir (presumably a messy vendor bundle) in preparation for import
 * Renames any known MIB file to be the same as its equivalent in netdisco-mibs 
 * Prints a friendly report telling you about all actions taken:
-  * Files that don't look like MIBs (to net-snmp) are moved to the "ignore" subfolder
+  * Files that don't look like MIBs (to net-snmp) are moved to the "skip" subfolder
   * Files that seem to have issues are moved to the "error" subfolder
   * MIBs belonging to other vendors are moved to "other/vendorname" subfolder(s)
   * MIBs older than their equivalent in netdisco-mibs are moved to the "older" subfolder
