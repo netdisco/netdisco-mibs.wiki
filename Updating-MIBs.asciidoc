@@ -119,7 +119,7 @@ TIP: The script will rename and organise files to help you.
 
 TIP: Items marked ✘ need manually inspecting and will be in the "error" folder.
 
-TIP: Items marked ⚠ will be put in the "ignore" folder and skipped.
+TIP: Items marked ⚠ will be put in the "skip" folder and skipped.
 
 TIP: MIBs belonging to other vendors will be moved to the "other" folder.
 
