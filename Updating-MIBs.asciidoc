@@ -50,7 +50,6 @@ redlionram     OBJECT IDENTIFIER ::= {enterprises 1890}
 
 Here the name to use for the vendor would be `redlionram`.
 
-
 == Set MIBHOME
 
 Usually this is the directory of the git clone created above, such as:
@@ -122,6 +121,8 @@ TIP: Items marked ✘ need manually inspecting and will be in the "error" folder
 TIP: Items marked ⚠ will be put in the "skip" folder and skipped.
 
 TIP: MIBs belonging to other vendors will be moved to the "other" folder.
+
+TIP: If you run manual diffs make sure your line endings (lf, cr, crlf) are the same, we use lf.
 
 WARNING: MIBs in "other" may be dependencies. If so, run `prepmibs` & `importmibs` on them.
 
