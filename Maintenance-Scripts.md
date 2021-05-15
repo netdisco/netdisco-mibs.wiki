@@ -3,6 +3,12 @@
 
 > _Run everything from a git clone, setting `MIBHOME` environment variable to that location._
 
+## setmaxtc
+* Builds the net-snmp applications with an amended `MAXTC` so that all MIBs can be loaded at once, needed for versions older as net-snmp 5.8
+  * in net-snmp 5.8 the default maxtc is 16k, just like Alien::SNMP::MAXTC does.
+  * net-snmp 5.9 is currently not supported yet.
+* Spawns your shell with `PATH` adjusted to use these applications (`exit` to quit the shell)
+
 ## mkindex
 * Triggers net-snmp to build index files for netdisco-mibs (in a temporary location)
 * Caches those indexes in a portable way (removing your system's directories)
@@ -25,16 +31,15 @@
 * Refuses to run if the "error" subfolder has anything in it
 * _Changes files in the git repo_
 
-## setmaxtc
-* Builds the net-snmp applications with an amended `MAXTC` so that all MIBs can be loaded at once, needed for versions older as net-snmp 5.8 (in 5.8 the maxtc setting changed to 16k, just like Alien::SNMP does).
-* Spawns your shell with `PATH` adjusted to use these applications (`exit` to quit the shell)
-
 ## testload
 * Run `snmptranslate` on each MIB in a vendor's folder (individually), report errors
 
 ## genxlate
 * Run `snmptranslate` on all MIBs in netdisco-mibs (at once), report errors
 * A tree-form report of the loaded MIBs and their content (`-Tt`) is saved to `MIBHOME/extras/reports/all`
+* genxlate is dependend on file system specific file ordering, which can sometimes lead to cosmetic
+differences in reports.
+  * see https://github.com/netdisco/netdisco-mibs/issues/104 for more info.
 * _Changes files in the git repo_
 
 ## compare
