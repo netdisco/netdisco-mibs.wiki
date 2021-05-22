@@ -107,6 +107,9 @@ the different types of files we see, identify and flag issues which you need
 to address, and let you know when things are ready for import to
 netdisco-mibs.
 
+Also, several vendors have extra preparation steps for their mibs, do check
+the `vendorname`/README file if it exists.
+
 [source,shell,indent=0]
 ----
 EXTRAS/scripts/prepmibs /tmp/vendorname ①
