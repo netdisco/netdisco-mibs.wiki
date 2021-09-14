@@ -113,6 +113,10 @@ same vendor name as used in netdisco-mibs
 
 TIP: The script will rename and organise files to help you.
 
+TIP: If the MIB module name has illegal characters, simply edit the file to fix.
+
+TIP: If the MIB file has multiple module definitions, use the `splitmib` script to fix.
+
 TIP: Items marked ✘ need manually inspecting and will be in the "error" folder.
 
 TIP: Items marked ⚠ will be put in the "skip" folder and skipped.
