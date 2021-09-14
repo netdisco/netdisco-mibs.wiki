@@ -83,22 +83,16 @@ mkdir vendorname ①
 
 == Bootstrap a net-snmp commandline toolset
 
-You need a `net-snmp` supporting 16k Textual Conventions. Run the following
-command to see if you have net-snmp 5.8 (required) already:
+Run the following command to see if you have net-snmp 5.9 (required):
 
 [source,shell,indent=0]
 snmpstatus --version
 
-If there is no snmpstatus or the version is less than 5.8, either
+If there is no snmpstatus or the version is less than 5.9, either
 https://github.com/netdisco/netdisco-mibs/wiki/MacOS-Mojave-Build-Environment[set up your MacOS environment using brew], or install net-snmp locally using the following command:
 
 [source,shell,indent=0]
-EXTRAS/scripts/setmaxtc
-
-== Update MIB indexes
-
-[source,shell,indent=0]
-EXTRAS/scripts/mkindex
+EXTRAS/scripts/setmibdev
 
 == Scan and prepare your new MIBs for import
 
@@ -127,7 +121,7 @@ TIP: MIBs belonging to other vendors will be moved to the "other" folder.
 
 TIP: If you run manual diffs make sure your line endings (lf, cr, crlf) are the same, we use lf.
 
-WARNING: MIBs in "other" may be dependencies. If so, run `prepmibs` & `importmibs` on them.
+WARNING: MIBs in "other" may be dependencies. If so, run `prepmibs` on them too.
 
 TIP: Use `EXTRAS/scripts/compare <mibfile>` to diff a MIB file against the netdisco-mibs version.
 
@@ -135,17 +129,11 @@ WARNING: Watch out for new entries that could be bundled RFCs!
 
 == Import the MIBs
 
-Once you are happy with the output of `prepmibs`, you can import the MIBs to
-netdisco-mibs. The script is quite dumb and assumes you have been diligent and
-read the output of `prepmibs`.
+Once you are happy with the output of `prepmibs`, you can simply copy the files
+which are still in the directory where you unzipped your new MIB bundle.
 
-[source,shell,indent=0]
-EXTRAS/scripts/importmibs /tmp/vendorname
-
-== Rebuild MIB indexes
-
-[source,shell,indent=0]
-EXTRAS/scripts/mkindex
+The `prepmibs` script will have moved any files you do not want to copy into
+subfolders so just copying the files is good enough.
 
 == Test the new MIBs
 
@@ -190,7 +178,7 @@ Only if necessary, edit `EXTRAS/contrib/snmp.conf` to add the new vendor.
 
 == Return your Shell Environment
 
-When you ran `setmaxtc` (above), it created a new shell environment. Return to
+When you ran `setmibdev` (above), it created a new shell environment. Return to
 your previous shell environment by running the `exit` command.
 
 == Commit changes and submit for review
