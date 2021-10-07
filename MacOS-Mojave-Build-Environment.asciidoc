@@ -1,6 +1,7 @@
 1. Install the XCode command line toolset, either by running:
 +
- xcode-select --install
+ sudo rm -rf /Library/Developer/CommandLineTools
+ sudo xcode-select --install
 +
 or visiting https://developer.apple.com/download/more/.
 
