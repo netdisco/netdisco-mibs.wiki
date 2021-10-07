@@ -7,13 +7,11 @@ or visiting https://developer.apple.com/download/more/.
 
 1. Install Homebrew: https://brew.sh/
 1. Install Perl and net-snmp: `brew install perl net-snmp gnu-sed`
-1. Install PhantomJS: `brew cask install phantomjs`
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
 1. Configure your environment:
 +
  cat >> ~/.zshrc
 +
- export ND_PHANTOMJS='/usr/local/bin/phantomjs'
  export POSTGRES_HOME="/Applications/Postgres.app/Contents/Versions/latest"
 +
  # net-snmp 5.8 from homebrew
@@ -38,7 +36,7 @@ or visiting https://developer.apple.com/download/more/.
 
 1. We need the net-snmp 5.8 Perl binding, so download net-snmp:
 +
-https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9/net-snmp-5.9.tar.gz/download
+https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.tar.gz/download
 
 1. Untar and change to the `net-snmp/perl` directory then build and install:
 +
