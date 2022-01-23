@@ -63,6 +63,11 @@ https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.ta
     "\UA7" = ("insertText:", "#");
  }
 
+1. Or repurpose the § key to be Escape
++
+https://apple.stackexchange.com/questions/282089/creating-physical-escape-key-on-new-macbook-pro-with-touchbar-by-altering-keyla
+https://karabiner-elements.pqrs.org/
+
 1. Install PostgreSQL: https://postgresapp.com/
 1. A `~/.gitconfig` looking something like:
 +
