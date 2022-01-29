@@ -65,8 +65,26 @@ https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.ta
 
 1. Or repurpose the § key to be Escape
 +
-https://apple.stackexchange.com/questions/282089/creating-physical-escape-key-on-new-macbook-pro-with-touchbar-by-altering-keyla
-https://karabiner-elements.pqrs.org/
+ mkdir -p ~/Library/KeyBindings
+ cat > ~/Library/LaunchAgents/give.me.esc.key.plist
+
+ <?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
+     <key>Label</key>
+     <string>give.me.esc.key</string>
+     <key>ProgramArguments</key>
+     <array>
+         <string>hidutil</string>
+         <string>property</string>
+         <string>--set</string>
+         <string>{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000064,"HIDKeyboardModifierMappingDst":0x700000029}]}</string>
+     </array>
+     <key>RunAtLoad</key>
+     <true/>
+ </dict>
+ </plist>
 
 1. Install PostgreSQL: https://postgresapp.com/
 1. A `~/.gitconfig` looking something like:
