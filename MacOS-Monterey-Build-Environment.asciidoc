@@ -106,8 +106,7 @@ That's it.
 
 For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories. Note that this will install `SNMP::Info` which you may then wish to remove.
 
-Okay, not all of it, as Netdisco Perl deps will fail on Net::SSLeay. Try:
-
+1. Okay, not all of it, as Netdisco Perl deps will fail on Net::SSLeay. Try:
 +
  cd ~/Downloads
  curl -O https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.8.3.tar.gz
