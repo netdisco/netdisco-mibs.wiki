@@ -116,6 +116,8 @@ For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --instal
  sudo ln -s $HOME/Downloads/libressl-2.8.3/crypto/.libs/libcrypto.dylib /usr/local/lib/libcrypto.dylib
  sudo ln -s $HOME/Downloads/libressl-2.8.3/ssl/.libs/libssl.dylib /usr/local/lib/libssl.dylib
  OPENSSL_PREFIX=$HOME/Downloads/libressl-2.8.3 cpanm --verbose Net::SSLeay
+ sudo rm /usr/local/lib/libcrypto.dylib
+ sudo rm /usr/local/lib/libssl.dylib
 
 See also:
 
