@@ -106,6 +106,18 @@ That's it.
 
 For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories. Note that this will install `SNMP::Info` which you may then wish to remove.
 
+Okay, not all of it, as Netdisco Perl deps will fail on Net::SSLeay. Try:
+
++
+ cd ~/Downloads
+ curl -O https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.8.3.tar.gz
+ tar -zxf libressl-2.8.3.tar.gz
+ cd libressl-2.8.3
+ make
+ sudo ln -s $HOME/Downloads/libressl-2.8.3/crypto/.libs/libcrypto.dylib /usr/local/lib/libcrypto.dylib
+ sudo ln -s $HOME/Downloads/libressl-2.8.3/ssl/.libs/libssl.dylib /usr/local/lib/libssl.dylib
+ OPENSSL_PREFIX=$HOME/Downloads/libressl-2.8.3 cpanm --verbose Net::SSLeay
+
 See also:
 
 * http://osxdaily.com/2018/01/07/use-sf-mono-font-mac/
