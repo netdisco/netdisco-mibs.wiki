@@ -8,6 +8,7 @@ or visiting https://developer.apple.com/download/more/.
 1. Install Homebrew: https://brew.sh/
 1. Install Perl and net-snmp: `brew install perl net-snmp gnu-sed`
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
+1. Disable AirPlay Receiver if you wish to use default port 5000: https://stackoverflow.com/questions/69818376/localhost5000-unavailable-in-macos-v12-monterey
 1. Configure your environment:
 +
  cat >> ~/.zshrc
