@@ -18,6 +18,7 @@ or visiting https://developer.apple.com/download/more/.
  # net-snmp 5.8 from homebrew
  PATH="/usr/local/opt/net-snmp/bin:$PATH"
  PATH="/usr/local/opt/net-snmp/sbin:$PATH"
+ PATH="$POSTGRES_HOME/bin:$PATH"
  LDFLAGS="-L/usr/local/opt/net-snmp/lib"
  CPPFLAGS="-I/usr/local/opt/net-snmp/include"
 +
