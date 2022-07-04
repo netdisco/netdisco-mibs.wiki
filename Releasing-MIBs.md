@@ -3,6 +3,7 @@
 
     * `git config --global push.followTags true` (push new tags together with commits)
 
+1. If you are a registered developer, you can run the https://github.com/netdisco/netdisco-mibs/actions/workflows/update_maps.yml[Update OID Maps] GitHub Action (will take about an hour), then `git pull`.
 1. Edit `README` and increment the version (e.g. `X.Y`).
 1. Commit this change:
 
