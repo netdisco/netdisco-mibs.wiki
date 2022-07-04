@@ -182,7 +182,7 @@ Only if necessary, edit `EXTRAS/contrib/snmp.conf` to add the new vendor.
 
 == Return your Shell Environment
 
-When you ran `setmibdev` (above), it created a new shell environment. Return to
+If you ran `setmibdev` (above), it created a new shell environment. Return to
 your previous shell environment by running the `exit` command.
 
 == Commit changes and submit for review
@@ -194,6 +194,8 @@ developers of your new branch or fork, or submit a pull request.
 git add .
 git commit -m "a good comment"
 git push
+
+If you are a registered developer, you can run the https://github.com/netdisco/netdisco-mibs/actions/workflows/update_maps.yml[Update OID Maps] GitHub Action.
 
 If you are a registered developer, you can merge this branch and
 https://github.com/netdisco/netdisco-mibs/wiki/Releasing-MIBs[publish a new
