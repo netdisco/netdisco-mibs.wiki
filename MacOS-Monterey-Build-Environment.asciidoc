@@ -63,7 +63,7 @@ https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.ta
  {
     /* this will make all &#167; (i.e. section sign: §) turn into ` */
     "\UA7" = ("insertText:", "`");
-
+  
     /* this will make all &#177; (i.e. plus/minus: ±) turn into ~ */
     "\UB1" = ("insertText:", "~");
  }
