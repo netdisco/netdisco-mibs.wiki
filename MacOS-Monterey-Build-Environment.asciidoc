@@ -55,14 +55,17 @@ https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.ta
  alias gs='git status'
  alias ll='ls -lhG'
  
-1. Repurpose the § key to be #
+1. Repurpose the § key to be ` and ± to be ~
 +
  mkdir -p ~/Library/KeyBindings
  cat > ~/Library/KeyBindings/DefaultKeyBinding.dict
 
  {
-    /* this will make all &#167; (i.e. section sign: §) turn into # */
-    "\UA7" = ("insertText:", "#");
+    /* this will make all &#167; (i.e. section sign: §) turn into ` */
+    "\UA7" = ("insertText:", "`");
+
+    /* this will make all &#177; (i.e. plus/minus: ±) turn into ~ */
+    "\UB1" = ("insertText:", "~");
  }
 
 1. Or repurpose the § key to be Escape
