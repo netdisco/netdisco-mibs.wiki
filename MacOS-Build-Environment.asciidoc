@@ -1,6 +1,6 @@
 1. Install iTerm2 and accept the prompt to install Apple Developer Tools: https://iterm2.com/downloads.html
 1. Install Homebrew: https://brew.sh/
-1. Install GNU sed: `brew install gnu-sed`
+1. Install GNU sed and OpenSSL: `brew install gnu-sed openssl`
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
 1. Disable AirPlay Receiver if you wish to use default port 5000: https://stackoverflow.com/questions/69818376/localhost5000-unavailable-in-macos-v12-monterey
 1. Configure your environment:
@@ -16,6 +16,10 @@
  eval "$(perl -I$HOME/perl5/lib/perl5 -Mlocal::lib=$HOME/perl5)"
 +
  export PERL_CPANM_OPT='--notest --curl --quiet'
++
+ export CFLAGS="-I$(brew --prefix)/include"
+ export LDFLAGS="-L$(brew --prefix)/lib"
++
  alias g='git'
  alias gs='git status'
  alias ll='ls -lhG'
@@ -81,7 +85,7 @@
 
 That's it.
 
-For Netdisco and SNMP::Info developers, you should `cpanm Alien::SNMP`.
+For Netdisco and SNMP::Info developers, you should `cpanm Alien::SNMP Mozilla::CA CPAN::Uploader`.
 
 For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories.
 
