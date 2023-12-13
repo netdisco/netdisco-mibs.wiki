@@ -1,12 +1,6 @@
-1. Install the XCode command line toolset, either by running:
-+
- sudo rm -rf /Library/Developer/CommandLineTools
- sudo xcode-select --install
-+
-or visiting https://developer.apple.com/download/more/.
-
+1. Install iTerm2 and accept the prompt to install Apple Developer Tools: https://iterm2.com/downloads.html
 1. Install Homebrew: https://brew.sh/
-1. Install Perl and net-snmp: `brew install perl net-snmp gnu-sed`
+1. Install GNU sed: `brew install gnu-sed`
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
 1. Disable AirPlay Receiver if you wish to use default port 5000: https://stackoverflow.com/questions/69818376/localhost5000-unavailable-in-macos-v12-monterey
 1. Configure your environment:
@@ -15,46 +9,25 @@ or visiting https://developer.apple.com/download/more/.
 +
  export POSTGRES_HOME="/Applications/Postgres.app/Contents/Versions/latest"
 +
- # net-snmp 5.8 from homebrew
- PATH="/usr/local/opt/net-snmp/bin:$PATH"
- PATH="/usr/local/opt/net-snmp/sbin:$PATH"
- PATH="$POSTGRES_HOME/bin:$PATH"
- LDFLAGS="-L/usr/local/opt/net-snmp/lib"
- CPPFLAGS="-I/usr/local/opt/net-snmp/include"
-+
- # gnu-sed and other tools
- PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"
+ # gnu-sed and psql
+ PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$POSTGRES_HOME/bin:$PATH"
 +
  # send cpanm installed perl modules here instead of brew Cellar
  eval "$(perl -I$HOME/perl5/lib/perl5 -Mlocal::lib=$HOME/perl5)"
-
-1. Set up cpanminus and local::lib:
 +
- curl -L https://cpanmin.us | PERL_MM_OPT="INSTALL_BASE=$HOME/perl5" perl - App::cpanminus local::lib
-
-1. Get the above config in place:
-+
- source ~/.zshrc
-
-1. We need the net-snmp 5.8 Perl binding, so download net-snmp:
-+
-https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.tar.gz/download
-
-1. Untar and change to the `net-snmp/perl` directory then build and install:
-+
- perl -I. Makefile.PL
- make
- make install
-
-1. Add other useful things to the environment:
-+
- cat >> ~/.zshrc
-
  export PERL_CPANM_OPT='--notest --curl --quiet'
  alias g='git'
  alias gs='git status'
  alias ll='ls -lhG'
  
+1. Get the above config in place:
++
+ source ~/.zshrc
+
+1. Set up cpanminus and local::lib:
++
+ curl -L https://cpanmin.us | PERL_MM_OPT="INSTALL_BASE=$HOME/perl5" perl - App::cpanminus local::lib
+
 1. Repurpose the § key to be ` and ± to be ~
 +
  mkdir -p ~/Library/KeyBindings
@@ -108,7 +81,11 @@ https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.1/net-snmp-5.9.1.ta
 
 That's it.
 
-For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories. Note that this will install `SNMP::Info` which you may then wish to remove.
+For Netdisco and SNMP::Info developers, you should `cpanm Alien::SNMP`.
+
+For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories.
+
+Note that this will install `SNMP::Info` which you may then wish to remove and link to the git repo.
 
 1. Okay, not all of it, as Netdisco Perl deps will fail on Net::SSLeay. Try:
 +
