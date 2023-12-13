@@ -1,6 +1,7 @@
 1. Install iTerm2 and accept the prompt to install Apple Developer Tools: https://iterm2.com/downloads.html
 1. Install Homebrew: https://brew.sh/
 1. Install GNU sed and OpenSSL: `brew install gnu-sed openssl`
+1. Install PostgreSQL: https://postgresapp.com/
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
 1. Disable AirPlay Receiver if you wish to use default port 5000: https://stackoverflow.com/questions/69818376/localhost5000-unavailable-in-macos-v12-monterey
 1. Configure your environment:
@@ -31,6 +32,21 @@
 1. Set up cpanminus and local::lib:
 +
  curl -L https://cpanmin.us | PERL_MM_OPT="INSTALL_BASE=$HOME/perl5" perl - App::cpanminus local::lib
+
+1. A `~/.gitconfig` looking something like:
++
+ [core]
+    autocrlf = input
+    whitespace = cr-at-eol
+    commentChar = @
+ [push]
+    default = current
+    followTags = true
+ [diff]
+    noprefix = true
+ [user]
+    name = Boaty McBoatFace
+    email = boaty@example.com
 
 1. Repurpose the § key to be ` and ± to be ~
 +
@@ -67,21 +83,7 @@
  </dict>
  </plist>
 
-1. Install PostgreSQL: https://postgresapp.com/
-1. A `~/.gitconfig` looking something like:
-+
- [core]
-    autocrlf = input
-    whitespace = cr-at-eol
-    commentChar = @
- [push]
-    default = current
-    followTags = true
- [diff]
-    noprefix = true
- [user]
-    name = Boaty McBoatFace
-    email = boaty@example.com
+
 
 That's it.
 
@@ -90,19 +92,6 @@ For Netdisco and SNMP::Info developers, you should `cpanm Alien::SNMP Mozilla::C
 For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories.
 
 Note that this will install `SNMP::Info` which you may then wish to remove and link to the git repo.
-
-1. Okay, not all of it, as Netdisco Perl deps will fail on Net::SSLeay. Try:
-+
- cd ~/Downloads
- curl -O https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.8.3.tar.gz
- tar -zxf libressl-2.8.3.tar.gz
- cd libressl-2.8.3
- make
- sudo ln -s $HOME/Downloads/libressl-2.8.3/crypto/.libs/libcrypto.dylib /usr/local/lib/libcrypto.dylib
- sudo ln -s $HOME/Downloads/libressl-2.8.3/ssl/.libs/libssl.dylib /usr/local/lib/libssl.dylib
- OPENSSL_PREFIX=$HOME/Downloads/libressl-2.8.3 cpanm --verbose Net::SSLeay
- sudo rm /usr/local/lib/libcrypto.dylib
- sudo rm /usr/local/lib/libssl.dylib
 
 See also:
 
