@@ -99,7 +99,7 @@ Navigate to Settings > Profile > Terminal and tick Unlimited Scrollback
 
 That's it.
 
-For Netdisco and SNMP::Info developers, you should `cpanm --force DBI` and `cpanm Alien::SNMP Mozilla::CA CPAN::Uploader`.
+For Netdisco and SNMP::Info developers, you should `cpanm Alien::SNMP Mozilla::CA CPAN::Uploader`.
 
 For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories.
 
