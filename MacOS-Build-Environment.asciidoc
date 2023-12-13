@@ -23,8 +23,9 @@ Navigate to Settings > Profile > Terminal and tick Unlimited Scrollback
 +
  export PERL_CPANM_OPT='--notest --curl --quiet'
 +
- export CFLAGS="-I$(brew --prefix)/include"
- export LDFLAGS="-L$(brew --prefix)/lib"
+ export CFLAGS="-I$(brew --prefix)/include $(perl -MAlien::SNMP -E 'say Alien::SNMP->cflags')"
+ export LDFLAGS="-L$(brew --prefix)/lib $(perl -MAlien::SNMP -E 'say Alien::SNMP->libs')"
+ PATH="$(perl -MAlien::SNMP -E 'say Alien::SNMP->bin_dir'):$PATH"
 +
  alias g='git'
  alias gs='git status'
