@@ -101,9 +101,7 @@ That's it.
 
 For Netdisco and SNMP::Info developers, you should `cpanm Alien::SNMP Mozilla::CA CPAN::Uploader IO::Tty@1.17`.
 
-For Netdisco and SNMP::Info developers, you can go ahead and run `cpanm --installdeps .` in the git repositories.
-
-Note that this will install `SNMP::Info` which you may then wish to remove and link to the git repo.
+Follow https://github.com/netdisco/netdisco/wiki/Bleeding-Edge
 
 See also:
 
