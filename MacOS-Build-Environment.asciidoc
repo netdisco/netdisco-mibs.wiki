@@ -48,6 +48,12 @@
     name = Boaty McBoatFace
     email = boaty@example.com
 
+1. Get a decent editor config:
++
+ cd
+ curl -O https://gorwits.me.uk/data/files/vimrc
+ mv vimrc .vimrc
+
 1. Repurpose the § key to be ` and ± to be ~
 +
  mkdir -p ~/Library/KeyBindings
