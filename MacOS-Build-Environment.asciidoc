@@ -5,7 +5,7 @@ Navigate to Settings > Advanced and then change the option Scroll wheel sends ar
 Navigate to Settings > Profile > Terminal and tick Unlimited Scrollback
 
 1. Install Homebrew: https://brew.sh/
-1. Install GNU sed and OpenSSL: `brew install gnu-sed openssl`
+1. Install Perl and GNU sed and OpenSSL: `brew install perl gnu-sed openssl`
 1. Install PostgreSQL: https://postgresapp.com/
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
 1. Disable AirPlay Receiver if you wish to use default port 5000: https://stackoverflow.com/questions/69818376/localhost5000-unavailable-in-macos-v12-monterey
