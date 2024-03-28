@@ -5,6 +5,9 @@ Navigate to Settings > Advanced and then change the option Scroll wheel sends ar
 Navigate to Settings > Profile > Terminal and tick Unlimited Scrollback
 
 1. Install Homebrew: https://brew.sh/
++
+ eval "$(/opt/homebrew/bin/brew shellenv)"
++
 1. Install Perl and GNU sed and OpenSSL: `brew install perl gnu-sed openssl`
 1. Install PostgreSQL: https://postgresapp.com/
 1. Enable snmp locally if you wish: https://support.solarwinds.com/SuccessCenter/s/article/Configure-SNMP-service-on-Mac-OSX-Sierra
