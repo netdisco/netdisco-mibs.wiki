@@ -121,6 +121,14 @@ https://github.com/netdisco/netdisco-mibs/wiki/MacOS-Mojave-Build-Environment[se
 [source,shell,indent=0]
 EXTRAS/scripts/setmibdev
 
+== Create baseline reports
+
+This step creates a baseline set of reports for the current netdisco-mibs,
+before you copy in or change any of the MIB files.
+
+[source,shell,indent=0]
+EXTRAS/scripts/genxlate
+
 == Scan and prepare your new MIBs for import
 
 This is a script that looks through your new MIB bundle and tries to sort out
