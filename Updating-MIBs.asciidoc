@@ -27,15 +27,42 @@ repository access.
 git config --global core.autocrlf input ①
 git config --global push.default current ②
 git config --global core.whitespace cr-at-eol ③
-git clone https://github.com/netdisco/netdisco-mibs.git ④
+git config --global diff.lfs.textconv cat ④
+git clone https://github.com/netdisco/netdisco-mibs.git ⑤
 ----
 ① fix MIB line endings +
 ② push and track new branches +
 ③ make git-diff ignore windows line endings +
-④ replace Netdisco's netdisco-mibs if you wish
+④ make git-diff work better for files handled by LFS
+⑤ replace Netdisco's netdisco-mibs if you wish
 
 Obviously, the git clone link should be your own fork, if that is what you
 have chosen.
+
+== Bootstrap a net-snmp commandline toolset
+
+Run the following command to see if you have net-snmp 5.9 (required):
+
+[source,shell,indent=0]
+snmpstatus --version
+
+If there is no snmpstatus or the version is less than 5.9, either
+https://github.com/netdisco/netdisco-mibs/wiki/MacOS-Mojave-Build-Environment[set up your MacOS environment using brew], or install net-snmp locally using the following command:
+
+[source,shell,indent=0]
+EXTRAS/scripts/setmibdev
+
+== Install git-lfs
+
+We use Git LFS (Large File Storage) to handle some of the indexes and reports
+that support this workflow (e.g. comparing changes) yet are not required by
+end-users running Netdisco.
+
+Install git-lfs and enable it in your git installation: https://git-lfs.com/
+
+[source,shell,indent=0]
+brew install git-lfs
+git lfs install
 
 == Extract your MIBs
 
@@ -51,23 +78,12 @@ redlionram     OBJECT IDENTIFIER ::= {enterprises 1890}
 Here the name to use for the vendor would be `redlionram`.
 
 If no `OBJECT IDENTIFIER` is present it will be defined via
-`MODULE-IDENTITY` instead, `watchguard` in the example below.
+`MODULE-IDENTITY` instead, such as for `watchguard` in the example below:
 
 
 ```
 watchguard MODULE-IDENTITY
     LAST-UPDATED "200811100000Z"
-    ORGANIZATION "WatchGuard Technologies, Inc."
-    CONTACT-INFO
-               "  WatchGuard Technologies, Inc.
-               
-                  505 Fifth Avenue South
-                  Suite 500
-                  Seattle, WA 98104
-                  United States
-                  
-                  +1.206.613.6600 " 
-         
     DESCRIPTION
             "The Structure of Management Information for 
             the WatchGuard enterprise."
@@ -107,27 +123,6 @@ cd $MIBHOME
 mkdir vendorname ①
 ----
 ① only if the vendor is new
-
-== Bootstrap a net-snmp commandline toolset
-
-Run the following command to see if you have net-snmp 5.9 (required):
-
-[source,shell,indent=0]
-snmpstatus --version
-
-If there is no snmpstatus or the version is less than 5.9, either
-https://github.com/netdisco/netdisco-mibs/wiki/MacOS-Mojave-Build-Environment[set up your MacOS environment using brew], or install net-snmp locally using the following command:
-
-[source,shell,indent=0]
-EXTRAS/scripts/setmibdev
-
-== Create baseline reports
-
-This step creates a baseline set of reports for the current netdisco-mibs,
-before you copy in or change any of the MIB files.
-
-[source,shell,indent=0]
-EXTRAS/scripts/genxlate
 
 == Scan and prepare your new MIBs for import
 
