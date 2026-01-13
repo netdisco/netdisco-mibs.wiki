@@ -61,6 +61,7 @@ end-users running Netdisco.
 Install git-lfs and enable it in your git installation: https://git-lfs.com/
 
 [source,shell,indent=0]
+# for macOS... see the git-lfs website for other systems
 brew install git-lfs
 git lfs install
 
