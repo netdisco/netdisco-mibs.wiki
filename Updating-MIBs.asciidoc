@@ -33,7 +33,7 @@ git clone https://github.com/netdisco/netdisco-mibs.git ⑤
 ① fix MIB line endings +
 ② push and track new branches +
 ③ make git-diff ignore windows line endings +
-④ make git-diff work better for files handled by LFS
+④ make git-diff work better for files handled by LFS +
 ⑤ replace Netdisco's netdisco-mibs if you wish
 
 Obviously, the git clone link should be your own fork, if that is what you
@@ -60,8 +60,9 @@ end-users running Netdisco.
 
 Install git-lfs and enable it in your git installation: https://git-lfs.com/
 
+e.g. for macOS:
+
 [source,shell,indent=0]
-# for macOS... see the git-lfs website for other systems
 brew install git-lfs
 git lfs install
 
