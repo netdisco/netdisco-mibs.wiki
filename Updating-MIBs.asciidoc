@@ -134,7 +134,7 @@ to address, and let you know when things are ready for import to
 netdisco-mibs.
 
 Also, several vendors have extra preparation steps for their mibs, do check
-the `vendorname`/README file if it exists.
+the `vendorname`/README file if it exists. Update this file with any new findings you encounter.
 
 [source,shell,indent=0]
 ----
