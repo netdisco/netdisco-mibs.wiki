@@ -41,16 +41,26 @@ have chosen.
 
 == Bootstrap a net-snmp commandline toolset
 
-Run the following command to see if you have net-snmp 5.9 (required):
+Run the following command to see if you have net-snmp 5.9.1 or later (required):
 
 [source,shell,indent=0]
 snmpstatus --version
 
-If there is no snmpstatus or the version is less than 5.9, either
-https://github.com/netdisco/netdisco-mibs/wiki/MacOS-Mojave-Build-Environment[set up your MacOS environment using brew], or install net-snmp locally using the following command:
+If there is no snmpstatus or the version is older than 5.9.1, either use the
+container in `EXTRAS/contrib/Dockerfile` (see `AGENTS.md`),
+https://github.com/netdisco/netdisco-mibs/wiki/MacOS-Build-Environment[set up your MacOS environment using brew],
+or build net-snmp locally using the following command:
 
 [source,shell,indent=0]
 EXTRAS/scripts/setmibdev
+
+`setmibdev` installs the newest Alien::SNMP under `EXTRAS/net-snmp.local` and
+opens a shell with its net-snmp on `PATH`. Remove that directory to rebuild
+with a newer release.
+
+NOTE: net-snmp 5.9.5 and later report duplicate-label conflicts that 5.9.4 does
+not. Until https://github.com/netdisco/netdisco-mibs/issues/304[#304] is
+resolved, expect `testload` to report the modules listed there.
 
 == Install git-lfs
 

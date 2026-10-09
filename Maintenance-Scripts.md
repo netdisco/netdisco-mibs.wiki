@@ -3,11 +3,11 @@
 
 > _Run everything from a git clone, setting `MIBHOME` environment variable to that location._
 
-## setmaxtc
-* Builds the net-snmp applications with an amended `MAXTC` so that all MIBs can be loaded at once, needed for versions older as net-snmp 5.8
-  * in net-snmp 5.8 the default maxtc is 16k, just like Alien::SNMP::MAXTC does.
-  * net-snmp 5.9 is currently not supported yet.
+## setmibdev
+* Builds net-snmp under `EXTRAS/net-snmp.local` from the newest Alien::SNMP (net-snmp 5.9.5.2 or later)
+* Only needed when the system net-snmp is older than 5.9.1, or to keep net-snmp isolated with a perlbrew perl
 * Spawns your shell with `PATH` adjusted to use these applications (`exit` to quit the shell)
+* Remove `EXTRAS/net-snmp.local` to rebuild with a newer release
 
 ## mkindex
 * Triggers net-snmp to build index files for netdisco-mibs (in a temporary location)
